@@ -70,12 +70,23 @@ export function Surface({stage,paused,lights:starLights}: {stage: string; paused
   useEffect(() => {
     const root = ref.current!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let x = 0;
+    let y = 0;
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || reduced.matches) return;
-      root.style.setProperty('--x', `${(e.clientX / innerWidth - .5)*28}px`);
-      root.style.setProperty('--y', `${(e.clientY / innerHeight - .5)*20}px`);
+      x = (e.clientX / innerWidth - .5) * 28;
+      y = (e.clientY / innerHeight - .5) * 20;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        root.style.setProperty('--x', `${x}px`);
+        root.style.setProperty('--y', `${y}px`);
+      });
     };
     const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
       root.style.removeProperty('--x');
       root.style.removeProperty('--y');
     };
@@ -83,6 +94,7 @@ export function Surface({stage,paused,lights:starLights}: {stage: string; paused
     window.addEventListener('pointermove', move);
     document.documentElement.addEventListener('pointerleave', reset);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
       document.documentElement.removeEventListener('pointerleave', reset);
       reset();

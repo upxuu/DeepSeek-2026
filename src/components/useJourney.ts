@@ -25,7 +25,7 @@ function ease(n: number) {
 
 // Emit along the path travelled, rather than once per frame. Fast jumps skip
 // the trail, and the browser retires each spark without an idle animation loop.
-function makeWake(layer: HTMLElement) {
+function makeWake(layer: HTMLElement, limit: () => number) {
   let last: [number, number] | undefined;
   return (x: number, y: number) => {
     const [px,py] = last ?? [x,y];
@@ -33,8 +33,8 @@ function makeWake(layer: HTMLElement) {
     if (last && distance < 13) return;
     last = [x,y];
     if (!distance || distance > innerWidth*.38 || document.hidden) return;
-    const count = Math.min(7, Math.ceil(distance/19));
-    for (let i=0;i<count && layer.childElementCount<64;i++) {
+    const count = Math.min(5, Math.ceil(distance/22));
+    for (let i=0;i<count && layer.childElementCount<limit();i++) {
       const spark = document.createElement('i');
       const t = i/count;
       spark.style.left = `${px+(x-px)*t+Math.random()*44-22}px`;
@@ -54,10 +54,11 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
   useLayoutEffect(() => {
     const root = ref.current!;
     const layer = (name: string) => root.querySelector<HTMLElement>(`.${name}`)!;
+    const compact = matchMedia('(max-width: 800px), (max-aspect-ratio: 4/5)');
     const sky = layer('sky');
     const whale = layer('passenger');
     const wake = layer('wake');
-    const emit = makeWake(wake);
+    const emit = makeWake(wake, () => compact.matches ? 28 : 48);
     const shallow = layer('shallow');
     const twilight = layer('twilight');
     const abyss = layer('abyss');
@@ -72,7 +73,6 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
     ];
     const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const compact = matchMedia('(max-width: 800px), (max-aspect-ratio: 4/5)');
     const isReport = stage === 'report';
     const start = performance.now();
     let frame = 0;

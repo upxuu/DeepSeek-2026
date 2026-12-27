@@ -30,10 +30,17 @@ export function CountUp({ value, duration = 1500, decimals = 0, format, start, p
       return;
     }
     let raf = 0;
+    let lastPaint = -Infinity;
     const t0 = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / duration);
-      setDisplay(value * easeOutExpo(p));
+      // Numbers do not need a full 60fps React render. Keeping the animation
+      // clock at 30fps leaves the canvas and background motion more headroom,
+      // while the final frame still lands exactly on the formatted value.
+      if (p === 1 || now - lastPaint >= 1000 / 30) {
+        setDisplay(value * easeOutExpo(p));
+        lastPaint = now;
+      }
       if (p < 1) raf = requestAnimationFrame(tick);
       else finished.current = true;
     };
