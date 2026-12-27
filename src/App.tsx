@@ -31,6 +31,12 @@ export default function App() {
   }, []);
 
   useEffect(() => () => killWorker(), [killWorker]);
+  useEffect(() => {
+    if (stage !== 'analyzing' && fileName) {
+      setFileName('');
+      setProgress({ phase: 'read', pct: 0 });
+    }
+  }, [stage, fileName]);
 
   const handleFile = useCallback(
     (file: File) => {
@@ -46,7 +52,7 @@ export default function App() {
         return;
       }
       if (file.size > 2 * 1024 * 1024 * 1024) {
-        setError('文件超过 2GB，浏览器内解析可能会失败。请确认上传的是 DeepSeek 原始导出包。');
+        setError('文件超过 2GB，浏览器内解析可能会失败。请确认选择的是 DeepSeek 原始导出包。');
         setStage('landing');
         return;
       }

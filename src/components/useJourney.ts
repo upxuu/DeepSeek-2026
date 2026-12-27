@@ -81,6 +81,8 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
     let stops: number[] = [];
     let sonar: Pose | undefined;
     let cover: Pose | undefined;
+    let travel = 0;
+    let lastDraw = 0;
 
     const draw = (now: number) => {
       cancelAnimationFrame(frame);
@@ -96,11 +98,22 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
       // a detail panel or rotating the phone changes the length of the journey.
       let p = stage === 'analyzing' ? .65 : 0;
       if (isReport) {
-        p = entry;
+        let target = 0;
         for (let i=1; i<stops.length; i++) {
           if (scroll <= stops[i-1]) break;
-          p += clamp((scroll-stops[i-1])/Math.max(1,stops[i]-stops[i-1]),0,1);
+          target += clamp((scroll-stops[i-1])/Math.max(1,stops[i]-stops[i-1]),0,1);
         }
+        // Let the scenery coast briefly after the text stops. Snap on long
+        // jumps so restoring a scroll position never replays the whole voyage.
+        const gap = target - travel;
+        if (still || Math.abs(gap) < .0005 || Math.abs(gap) > .85) {
+          travel = target;
+        } else {
+          travel += gap * (1 - Math.exp(-clamp(now-lastDraw,1,32)/78));
+          schedule();
+        }
+        lastDraw = now;
+        p = entry + travel;
         if (entry < 1) schedule();
       }
       const index = Math.min(Math.floor(p),poses.length-2);
@@ -118,9 +131,9 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
       }
       whale.style.transform = `translate3d(${x}vw,${y+offset*9}vh,0) rotate(${angle+offset*9}deg) scale(${scale})`;
       whale.style.opacity = String(opacity);
-      const position = reduced.matches ? 0 : p;
+      const position = still ? 0 : p;
       sky.style.opacity = String(1-depth);
-      sky.style.transform = `translate3d(0,${reduced.matches ? 0 : -depth*41}%,0)`;
+      sky.style.transform = `translate3d(0,${still ? 0 : -depth*41}%,0)`;
       sky.style.filter = p>9.75 ? `hue-rotate(${(1-depth)*24}deg) saturate(.85)` : '';
       sky.style.visibility = depth===1 ? 'hidden' : 'visible';
       shallow.style.transform = `scale(1.18) translate3d(${6*Math.sin(position*.61)}%,${6*Math.cos(position*.67)}%,0)`;
@@ -133,7 +146,7 @@ export function useJourney(ref: RefObject<HTMLDivElement | null>, stage: string)
         el.style.visibility = blend > 0 ? 'visible' : 'hidden';
         if (blend === 0) continue;
         el.style.opacity = String(amount * blend);
-        const pan = reduced.matches ? 0 : clamp((p-begin)/(end-begin+1),0,1)-.5;
+        const pan = still ? 0 : clamp((p-begin)/(end-begin+1),0,1)-.5;
         el.style.transform = `translate3d(${pan*4}%,${pan*-7}%,0) scale(${1.095+pan*.09})`;
       }
       school.style.transform = `translate3d(${49+37*Math.cos(position*1.4)}vw,${45+23*Math.sin(position*2)}vh,0)`;

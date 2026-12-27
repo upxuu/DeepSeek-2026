@@ -42,16 +42,16 @@ export function YearHeatmap({ year, daily }: { year: number; daily: { date: stri
   const colors = ['rgba(255,255,255,0.045)', 'rgba(77,107,254,0.28)', 'rgba(77,107,254,0.55)', 'rgba(99,132,255,0.85)', '#a8baff'];
 
   return (
-    <div className="overflow-x-auto pb-1">
+    <div className="overflow-x-auto pb-1" data-native-scroll>
       <div className="inline-block min-w-full">
         <div
-          className="relative mb-1.5 h-3.5"
+          className="relative mb-1.5 h-5"
           style={{ display: 'grid', gridTemplateColumns: `repeat(${weeks}, var(--cell))`, columnGap: 'var(--gap)' }}
         >
           {monthCols.map((m) => (
             <span
               key={m.month}
-              className="text-[10px] whitespace-nowrap text-mist-500"
+              className="text-[13px] whitespace-nowrap text-mist-200"
               style={{ gridColumnStart: m.col + 1, gridRow: 1 }}
             >
               {m.month}月
@@ -91,7 +91,7 @@ export function YearHeatmap({ year, daily }: { year: number; daily: { date: stri
           })}
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-[10.5px] text-mist-500">
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-[13px] text-mist-200">
         <span>少</span>
         {colors.map((c, i) => (
           <span key={i} className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />
@@ -120,15 +120,15 @@ export function ClockDial({ hours, peakHour }: { hours: number[]; peakHour: numb
       if (Math.hypot(x,y) > .18) select((Math.round(Math.atan2(x,-y)*12/Math.PI)+24)%24);
     }}>
       <circle cx="170" cy="170" r="142" stroke="#b5e6ff55" strokeDasharray="1 5.2" fill="none"/>
-      <circle cx="170" cy="170" r="62" stroke="#b5e6ff3d" fill="#141e4659"/>
+      <circle cx="170" cy="170" r="65" stroke="#b5e6ff3d" fill="#0b183cc9"/>
       {hours.map((n,h) => {
         const turn=h*15;
         const tip=101-length(n);
         const peak=h===peakHour && n>0;
         const active=h===selected;
         return <g key={h} transform={`rotate(${turn} 170 170)`}>
-          <line x1="170" x2="170" y1="32" y2={h%3===0 ? 20 : 26} stroke={active ? '#fff' : '#b9d4ff94'}/>
-          {h%3===0 && <text x="170" y="12" transform={`rotate(${-turn} 170 12)`} fill={peak ? '#ffe1a1' : '#d3e6f7'} textAnchor="middle" dominantBaseline="middle" fontSize="12">{String(h).padStart(2,'0')}</text>}
+          <line x1="170" x2="170" y1="32" y2={h%3===0 ? 24 : 28} stroke={active ? '#fff' : '#b9d4ff94'}/>
+          {h%3===0 && <text x="170" y="12" transform={`rotate(${-turn} 170 12)`} fill={peak ? '#ffe1a1' : '#d3e6f7'} textAnchor="middle" dominantBaseline="middle" fontSize="18">{String(h).padStart(2,'0')}</text>}
           {n>0 && <line x1="170" x2="170" y1="101" y2={tip} stroke={peak ? '#ffda82' : active ? '#fff' : '#94eaff'} strokeWidth={active || peak ? 8 : 5} strokeOpacity={active||peak ? 1 : .4+.56*n/max} strokeLinecap="round"/>}
           {active && <circle cx="170" cy={tip} r="8" stroke="#fff" strokeWidth="1.5" fill="none"/>}
         </g>;
@@ -150,7 +150,7 @@ export function WeekdayBars({ weekdays, peakWeekday }: { weekdays: number[]; pea
   const show = useChapterShow();
   const max = Math.max(1, ...weekdays);
   return (
-    <div className="flex items-end gap-2">
+    <div className="flex items-end gap-0.5 sm:gap-2">
       {weekdays.map((count, i) => {
         const pct = (count / max) * 100;
         const isPeak = i === peakWeekday;
@@ -170,10 +170,10 @@ export function WeekdayBars({ weekdays, peakWeekday }: { weekdays: number[]; pea
                 title={`${WEEKDAY_CN[i]} · ${fmtInt(count)} 条消息`}
               />
             </div>
-            <span className={`mt-2 text-[11px] ${isPeak ? 'font-semibold text-amber-200' : 'text-mist-400'}`}>
+            <span className={`mt-2 text-[14px] ${isPeak ? 'font-semibold text-amber-200' : 'text-mist-400'}`}>
               {WEEKDAY_CN[i].replace('周', '')}
             </span>
-            <span className="mt-1 text-[10px] text-mist-400">{fmtInt(count)}</span>
+            <span className="mt-1 text-[13px] text-mist-200 tabular-nums">{fmtInt(count)}</span>
           </div>
         );
       })}
@@ -195,7 +195,7 @@ export function KeywordCloud({ keywords }: { keywords: { word: string; score: nu
     <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4">
       {items.map((k, i) => {
         const rank = i / Math.max(1, items.length - 1);
-        const size = 13 + Math.pow(1 - rank, 1.6) * 17 + (k.score / maxScore) * 4;
+        const size = 14 + Math.pow(1 - rank, 1.6) * 17 + (k.score / maxScore) * 4;
         const color = i < 3 ? '#ffffff' : CLOUD_COLORS[Math.floor(hash01(k.word) * CLOUD_COLORS.length)];
         return (
           <motion.span
@@ -207,7 +207,7 @@ export function KeywordCloud({ keywords }: { keywords: { word: string; score: nu
             style={{
               fontSize: `${size.toFixed(1)}px`,
               color,
-              opacity: i < 3 ? 1 : 0.55 + (1 - rank) * 0.45,
+              opacity: i < 3 ? 1 : 0.85 + (1 - rank) * 0.15,
               textShadow: i < 3 ? '0 0 24px rgba(147,167,255,0.55)' : undefined,
             }}
             title={`出现于 ${k.score} 分的会话权重`}
@@ -281,29 +281,15 @@ export function RadarChart({ persona }: { persona: Persona }) {
             );
           })}
         </motion.g>
-        {persona.radar.map((d, i) => {
-          const [x, y] = pt(i, 1.26);
-          const cos = Math.cos(((-90 + (360 / n) * i) * Math.PI) / 180);
-          const anchor = Math.abs(cos) < 0.25 ? 'middle' : cos > 0 ? 'start' : 'end';
-          return (
-            <text
-              key={d.label}
-              x={x}
-              y={y}
-              textAnchor={anchor}
-              dominantBaseline="middle"
-              fontSize="12"
-              fill="#b6c0e3"
-              fontFamily="inherit"
-            >
-              {d.label}
-              <tspan fill="#f5f7ff" fontWeight="700" dx="4">
-                {d.value}
-              </tspan>
-            </text>
-          );
-        })}
       </svg>
+      <dl className="radar-labels">
+        {persona.radar.map((d, i) => {
+          const [x,y] = pt(i, 1.4);
+          return <div key={d.label} style={{ left:`${x/4}%`, top:`${y/3.4}%` }}>
+            <dt>{d.label}</dt><dd>{d.value}</dd>
+          </div>;
+        })}
+      </dl>
     </div>
   );
 }

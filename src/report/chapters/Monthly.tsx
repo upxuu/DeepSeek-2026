@@ -28,7 +28,7 @@ export function Monthly({ data, onAtlas }: { data: ReportData; onAtlas:(date:str
         <path d={ridge} stroke="#9afffa" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none"/>
       </svg>
       {monthly.map((m,i) => <button key={m.month} onClick={() => select(i)} aria-pressed={i === selected} aria-label={`${m.month} 月，${m.messages} 条消息`}>
-        <i style={{height:`${heights[i]}%`}}>{i===selected && <b>{fmtInt(m.messages)}</b>}</i><span>{m.month}月</span>
+        <i style={{height:`${heights[i]}%`}}>{i===selected && <b>{fmtInt(m.messages)}</b>}</i><span>{m.month}<em>月</em></span>
       </button>)}
     </div>
     <div className="tide-key" aria-live="polite">

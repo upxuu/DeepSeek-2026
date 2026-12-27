@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Dialog, MotionToggle, Wordmark } from '../components/Ocean';
+import { useWheelMomentum } from '../components/useWheelMomentum';
 import type { StarMap } from '../lib/constellation';
 import { StarAtlas } from './StarAtlas';
 import { Icon } from '../components/Icons';
@@ -86,6 +87,7 @@ export function Report({ data, days, map, onRestart, paused, onPause }: {
     setStarDate(date);
     setModal('atlas');
   };
+  useWheelMomentum(paused || modal !== null);
   const progress = useRef<HTMLDivElement>(null);
   const goTo = useCallback((index: number) => {
     if (!CHAPTERS[index]) return;
@@ -101,24 +103,33 @@ export function Report({ data, days, map, onRestart, paused, onPause }: {
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section[data-chapter]'));
+    let tops: number[] = [];
+    let max = 1;
+    let frame = 0;
     const update = () => {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progress.current) progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
-      let current = 0;
-      sections.forEach((section, i) => {
-        if (section.getBoundingClientRect().top < window.innerHeight * .46) current = i;
-      });
-      setActive(current);
+      frame = 0;
+      const y = window.scrollY;
+      if (progress.current) progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+      const next = tops.findIndex(top => top >= y + innerHeight * .46);
+      setActive(Math.max(0, (next === -1 ? tops.length : next) - 1));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const measure = () => {
+      tops = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
+      max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      schedule();
     };
     window.scrollTo(0, 0);
-    const observer = new ResizeObserver(update);
-    observer.observe(document.body);
-    window.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('resize', update);
+    measure();
+    const observer = new ResizeObserver(measure);
+    sections.forEach(section => observer.observe(section));
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', measure);
     return () => {
+      cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', measure);
     };
   }, []);
 

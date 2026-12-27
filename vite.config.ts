@@ -2,12 +2,20 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-/**
- * Privacy hardening for the production build: a strict Content-Security-Policy
- * that forbids every outbound connection (`connect-src 'none'`). The app never
- * sends the uploaded export anywhere — this makes the browser enforce it too.
- * Only injected at build time so Vite's dev HMR websocket keeps working.
- */
+// Only the sandboxed, static visit page can contact Umami. The report never
+// runs a remote script or passes a URL, file, or other state to that frame.
+const visitPage = `<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://stats.upxuu.com/script.js; connect-src https://stats.upxuu.com/api/send; base-uri 'none'; form-action 'none'">
+    <title>DeepSeek Wrapped 2026 · 星海回声</title>
+    <script defer src="https://stats.upxuu.com/script.js" data-website-id="d05fd64c-e9e2-4582-ab78-f5a8afbdfb8f" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
+  </head>
+</html>`;
+
+// Build only: Vite's development websocket needs connect-src.
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
@@ -18,7 +26,7 @@ const CSP = [
   "worker-src 'self' blob:",
   "media-src 'none'",
   "object-src 'none'",
-  "frame-src 'none'",
+  "frame-src 'self'",
   "base-uri 'self'",
   "form-action 'none'",
 ].join('; ');
@@ -26,6 +34,9 @@ const CSP = [
 const privacyPlugin: Plugin = {
   name: 'deepseek-wrapped-privacy',
   apply: 'build',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'visit.html', source: visitPage });
+  },
   transformIndexHtml(html) {
     return html.replace(
       '<head>',

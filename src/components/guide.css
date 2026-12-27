@@ -1,0 +1,44 @@
+.landing:focus,#export-guide:focus { outline:none; }
+.download-help,.back-home,.guide-actions { display:flex; align-items:center; }
+.download-help,.back-home { gap:5px; min-height:44px; font-size:15px; letter-spacing:.04em; }
+.download-help { color:#fffaf1; text-shadow:0 1px 6px #15082c; }
+.download-help span,.download-help svg,.back-home { color:#ffe1ae; }
+.text-link,.download-help span { text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.text-link { min-height:36px; }
+.text-link:hover,.download-help:hover span,.back-home:hover { color:white; }
+#export-guide {
+  min-height:100svh; display:grid; align-content:center; position:relative;
+  padding:clamp(70px,11svh,136px) 8vw 110px;
+  background:linear-gradient(90deg,#111436b5,#0b1332eb 60%),url('../art/lanterns.webp') center/cover;
+  color:#fff9ed; text-wrap:pretty; line-break:strict;
+}
+.guide-content { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:8vw; width:min(100%,1120px); margin:auto; }
+.guide-intro h2 { font:400 clamp(36px,3.85vw,62px)/1.35 'Songti SC','STSong','SimSun',serif; letter-spacing:.03em; }
+.guide-content p { line-height:1.85; color:#e0eafb; font-size:16px; }
+.guide-intro p { margin:22px 0 32px; max-width:24em; }
+.guide-intro .btn { width:fit-content; }
+.guide-steps ol { counter-reset:step; }
+.guide-steps li { position:relative; counter-increment:step; padding:22px 0 22px 58px; border-top:1px solid #ffefd438; }
+.guide-steps li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; font:italic 26px/1.25 Georgia,serif; color:#ffdda6; }
+.guide-steps h3 { font-size:20px; font-weight:600; margin-bottom:6px; }
+.guide-actions { gap:22px; margin-top:8px; font-size:14px; flex-wrap:wrap; }
+.guide-actions .btn { height:48px; padding-inline:22px; background:#26345eab; border-color:#fff7; }
+.guide-actions .btn:hover { background:#364674; }
+.back-home { position:absolute; bottom:max(4svh,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); }
+.back-home:active { transform:translateX(-50%) scale(.96); }
+.back-home svg { rotate:180deg; }
+.privacy-copy h3 { margin:18px 0 5px; font-size:16px; font-weight:650; }
+.privacy-copy p+p { margin-top:8px; }
+.paused .intro,.paused .sheet[open] { animation:none; }
+@media(max-width:800px),(max-aspect-ratio:4/5) {
+  #export-guide { padding:58px 7vw 100px; background-image:linear-gradient(#101537a6,#0a102ee8 46%),url('../art/lanterns.webp'); }
+  .guide-content { grid-template-columns:100%; max-width:510px; gap:36px; }
+  .guide-intro h2 { font-size:clamp(29px,7.8vw,42px); }
+  .guide-intro p { margin:14px 0 20px; }
+  .guide-steps li { padding:18px 0 18px 40px; }
+  .guide-steps li::before { font-size:21px; }
+  .guide-steps h3 { font-size:18px; }
+  .guide-actions { gap:12px; }
+  .guide-actions .btn { padding-inline:14px; }
+  .download-help { font-size:14px; min-height:40px; }
+}

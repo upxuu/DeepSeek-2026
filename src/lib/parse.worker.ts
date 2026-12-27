@@ -40,7 +40,7 @@ async function handleParse(file: File) {
     });
   } catch (err) {
     throw new Error(
-      '无法解压这个文件。请确认上传的是从 DeepSeek 网页端导出的原始 zip 包（不要解压后再压缩）。' +
+      '无法解压这个文件。请确认选择的是从 DeepSeek 网页端导出的原始 ZIP 包（不要解压后再压缩）。' +
         (err instanceof Error ? `（${err.message}）` : ''),
     );
   }
@@ -140,7 +140,7 @@ async function handleParse(file: File) {
       );
     }
     throw new Error(
-      '没有在压缩包里找到 DeepSeek 对话数据。请上传从 DeepSeek 网页端「设置 → 数据导出」下载的原始 zip 包。',
+      '没有在压缩包里找到 DeepSeek 对话数据。请从 DeepSeek 网页端「设置 → 数据管理」导出历史对话，选择原始 ZIP 包。',
     );
   }
 

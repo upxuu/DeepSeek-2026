@@ -39,12 +39,9 @@ export function useReveal<T extends Element>(
       const denom = Math.max(1, Math.min(r.height, vh));
       const ratio = Math.max(0, overlap) / denom;
       const visible = ratio >= threshold || (r.top < vh * 0.92 && r.bottom > 0 && ratio > 0.04);
-      if (visible) {
-        shownRef.current = true;
-        setShown(true);
-      } else if (!once) {
-        shownRef.current = false;
-        setShown(false);
+      if (visible !== shownRef.current) {
+        shownRef.current = visible;
+        setShown(visible);
       }
     };
 

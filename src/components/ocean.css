@@ -1,7 +1,7 @@
 #root { isolation:isolate; }
 .surface { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:#171437; }
 .painting { position:absolute; inset:0; background:url('../art/dusk.webp') center/100% 100% no-repeat; }
-.painting::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 40% 51% at 23% 54%,#15113c8c,transparent),linear-gradient(0deg,#0c0a2899,transparent 19%); }
+.painting::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 43% 57% at 23% 54%,#100d32ba,transparent),linear-gradient(0deg,#0c0a2899,transparent 19%); }
 .sky,.seabed { position:absolute; inset:0; }
 .sky { background:#080a20; }
 .azimuth { position:absolute; left:68%; top:38%; width:min(61vw,103vh); aspect-ratio:1.85; transform:translate(-50%,-50%) rotate(-13deg); border:1px solid #ffefd532; border-radius:50%; }
@@ -15,13 +15,13 @@
 .twilight { background-image:url('../art/depth-1.webp'); opacity:0; }
 .abyss { background-image:url('../art/depth-2.webp'); opacity:0; }
 .vista { position:absolute; inset:0; visibility:hidden; background:center/cover no-repeat; }
-.vista::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,#060d26a6,transparent 78%),linear-gradient(#0506214f,transparent 24%,transparent 84%,#060a293b); }
+.vista::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,#060d26bd,#060d264d 80%),linear-gradient(#0506214f,transparent 24%,transparent 84%,#060a293b); }
 .ruins { background-image:url('../art/ruins.webp'); }
 .aurora { background-image:url('../art/aurora.webp'); }
 .garden { background-image:url('../art/garden.webp'); }
 .medusae { background-image:url('../art/medusae.webp'); }
 .lanterns { background-image:url('../art/lanterns.webp'); }
-.lanterns::after { background:linear-gradient(90deg,#170f35a6,transparent 78%); }
+.lanterns::after { background:linear-gradient(90deg,#170f35bc,#170f3533 78%); }
 .school { position:absolute; }
 @media(max-aspect-ratio:1/1) {
  .vista { background-size:100% 100%; }
@@ -40,8 +40,8 @@
 .whale img { width:100%; }
 .whale canvas[style] + img { visibility:hidden; }
 /* Let the scene receive taps through empty space, not through text or controls. */
-.landing,.voyage { pointer-events:none; }
-.landing :is(.mast,.coast,.intro > *),.voyage :is(.bridge,.route,.chapter-inner > *),.sheet { pointer-events:auto; }
+main:has(> .landing),.landing,.voyage { pointer-events:none; }
+#export-guide,.landing :is(.mast,.coast,.intro > *),.voyage :is(.bridge,.route,.chapter-inner > *),.sheet { pointer-events:auto; }
 :is(#cover,#finale) .chapter-inner > :not(.swim) { width:fit-content; }
 #cover .swim,#search .split { pointer-events:none; }
 #search .split > div:first-child,#search .cargo { pointer-events:auto; }
@@ -99,7 +99,7 @@ body:has(.paused) .flight { translate:none; }
 @media(max-aspect-ratio:5/4) { .painting { background-size:125% 100%; background-position:70% center; } }
 @media(max-width:740px), (max-aspect-ratio:4/5) {
  .painting { background-size:auto 100%; background-position:75% center; }
- .painting::before { background:linear-gradient(#0e113c55,transparent 50%,transparent 70%,#0e0e32bc 85%,#0d0b28e0); }
+ .painting::before { background:linear-gradient(#0e113c80,transparent 47%,transparent 58%,#0e0e32d9 78%,#0d0b28ed); }
  .passenger { width:min(95vw,62vh); transform:translate(50vw,49vh); }
  .skiff { width:105px; top:75.5%; left:52%; }
  .reflection { inset:69% 26% 18% 35%; }
