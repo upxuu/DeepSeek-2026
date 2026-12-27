@@ -1,0 +1,28 @@
+{
+  "name": "deepseek-wrapped-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DeepSeek 2026 年度报告 — 上传 DeepSeek 网页端导出 zip，在浏览器本地生成你的年度求索日志",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6"
+  }
+}

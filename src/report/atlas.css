@@ -1,0 +1,33 @@
+.sheet:has(.atlas) { width:min(92vw,820px); color:#fbf6eb; background:radial-gradient(ellipse at 55% 37%,#1e537f88,transparent 65%),linear-gradient(#071629ef,#122849f5),url('../art/depth-1.webp') center/cover; border:1px solid #b7e3ff38; }
+.sheet:has(.atlas) .sheet-close { z-index:1; background:#eefaff15; color:white; }
+.atlas { text-align:center; padding:5px 2% 0; }
+.atlas .sky-caption { color:var(--gold); font-size:12px; letter-spacing:.14em; }
+.atlas h2 { font:400 clamp(23px,3vw,34px)/1.45 var(--serif); letter-spacing:.09em; }
+.sky-map { position:relative; width:min(100%,80dvh); margin:0 auto; aspect-ratio:960/496; }
+.sky-map img,.sky-map svg { position:absolute; inset:0; width:100%; height:100%; }
+.sky-map img { opacity:.62; }
+.sky-map svg { cursor:crosshair; filter:drop-shadow(0 0 4px #c3f5ff94); }
+.sky-map g { filter:drop-shadow(0 0 8px #ffbb4a); }
+.star-ring { animation:ping-star 2.3s ease-in-out alternate infinite; }
+@keyframes ping-star { to { r:34; opacity:.5; } }
+.date-picker,.sky-stops { display:flex; justify-content:space-between; align-items:center; margin:auto; max-width:500px; }
+.date-picker .circle { flex:none; border-color:#c4ecff66; width:42px; height:42px; }
+.date-picker button:first-child svg { transform:rotate(180deg); }
+.date-picker button:disabled { opacity:.38; cursor:default; }
+.date-picker time { display:block; font:clamp(18px,2.3vw,25px)/1.5 Georgia,var(--serif); }
+.date-picker strong { font-size:14px; font-weight:400; color:#d2e7ff; }
+.date-picker span { font-size:12px; color:var(--gold); margin-left:.8em; }
+.atlas input { width:min(100%,500px); height:32px; accent-color:#ffdb9d; cursor:ew-resize; display:block; margin:8px auto 0; }
+.sky-stops button { font-size:13px; color:#c5d4e6; padding-block:6px 10px; }
+.sky-stops button:is(:hover,[aria-pressed=true]) { color:var(--gold); }
+.atlas p { color:#b8cbe2; font-size:12px; margin-top:8px; }
+.atlas-link { display:inline-flex; align-items:center; justify-content:center; gap:9px; color:var(--gold); font-size:14px; letter-spacing:.05em; min-height:44px; }
+.atlas-link:hover { color:white; text-shadow:0 0 14px #ffca71; }
+@media(max-width:540px) {
+  .sheet:has(.atlas) .sheet-body { padding:36px 16px 22px; }
+  .atlas { padding:0; }
+  .atlas .sky-caption { font-size:11px; }
+  .sky-map { margin:22px auto; }
+  .date-picker .circle { width:36px; height:36px; }
+  .date-picker span { font-size:11px; }
+}

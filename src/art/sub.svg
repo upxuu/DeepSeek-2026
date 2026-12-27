@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 208">
+ <defs>
+  <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#fff7a8"/><stop offset=".16" stop-color="#ffcf43"/><stop offset=".42" stop-color="#ff9528"/><stop offset=".78" stop-color="#f75517"/><stop offset="1" stop-color="#a32d2e"/></linearGradient>
+  <linearGradient id="trim" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#e1f7ff"/><stop offset="1" stop-color="#6097c5"/></linearGradient>
+  <radialGradient id="glass" cx=".65" cy=".8" r=".8"><stop stop-color="#46f6fa"/><stop offset=".4" stop-color="#138ade"/><stop offset=".8" stop-color="#123a88"/><stop offset="1" stop-color="#061e55"/></radialGradient>
+ </defs>
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M130 159L115 186H240M206 165L217 185M142 32V51" fill="none" stroke="#123776" stroke-width="10"/>
+ <path d="M152 57V23Q152 13 162 13H180" stroke="url(#orange)" stroke-width="16" fill="none"/><rect x="178" y="2" width="10" height="23" rx="3" fill="#164278"/>
+ <rect x="110" y="37" width="84" height="39" rx="17" fill="url(#orange)"/><rect x="120" y="44" width="55" height="9" rx="4" fill="#183c6a"/>
+ <path d="M88 94L51 57Q41 49 37 65L38 140Q39 164 58 151L91 135Z" fill="url(#orange)"/><rect x="19" y="99" width="56" height="20" rx="10" fill="#173267"/>
+ <ellipse cx="19" cy="109" rx="12" ry="38" fill="url(#trim)"/><circle cx="15" cy="109" r="8" fill="#153769"/>
+ <path d="M245 70Q303 69 301 113Q300 151 244 148" fill="url(#glass)" stroke="#f4ffff" stroke-width="5"/>
+ <path d="M72 80Q130 41 230 55C292 65 302 152 234 171Q144 189 71 140Q50 113 72 80Z" fill="url(#orange)"/>
+ <path d="M75 82Q117 53 202 57" fill="none" stroke="#fff7c0" stroke-width="5"/>
+ <path d="M90 119H115M91 108H116M94 97H118" fill="none" stroke="#984130" stroke-width="5"/>
+ <circle cx="206" cy="114" r="55" fill="#af4226"/><circle cx="206" cy="109" r="54" fill="url(#trim)"/><circle cx="206" cy="109" r="43" fill="url(#glass)"/>
+ <path d="M177 99Q182 79 205 78M218 80L221 82" stroke="#eefeff" opacity=".9" stroke-width="7" fill="none"/>
+ <path d="M183 132Q218 114 244 111Q236 149 197 146Z" fill="#fff" opacity=".24"/>
+ <circle cx="285" cy="146" r="12" fill="#fff8a8" stroke="#cd6324" stroke-width="4"/>
+ </g></svg>

@@ -1,0 +1,25 @@
+# dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.ocean-check/
+.island-studio/
+.island-build/
+*.local
+
+# local analysis scratch (contains raw export data — never commit)
+_analysis/
+*.zip
+.zcode/
+.env
+.env.*
+logs/
+output/
+exports/
+reports/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
